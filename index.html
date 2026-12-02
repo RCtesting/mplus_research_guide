@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M+ Research Guide</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>M+ Research Guide</h1>
+      <div class="subtitle">97 research guides from the M+ Research Centre — explore by artist or concept</div>
+    </div>
+    <div class="controls">
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search guides..."
+          autocomplete="off"
+        >
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-type="all">All</button>
+        <button class="filter-btn" data-type="artist">Artist</button>
+        <button class="filter-btn" data-type="concept">Concept</button>
+        <button class="filter-btn" data-type="general">General</button>
+      </div>
+      <span class="stats" id="countLabel"></span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="loading" class="loading">
+      <div class="spinner">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div>Loading research guides...</div>
+    </div>
+
+    <div id="graph-container" style="display: none;">
+      <svg id="graph"></svg>
+
+      <div class="legend" id="legend">
+        <h3>Guide Types</h3>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #a78bfa;"></div>
+          <span>M+ Research Centre (hub)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #E6A817;"></div>
+          <span>Artist · 49 guides</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #4ecdc4;"></div>
+          <span>Concept · 48 guides</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #ff6b6b;"></div>
+          <span>General · 1 guide</span>
+        </div>
+        <div class="legend-note">
+          Click a node to see the guide's sections and open it on LibGuides.
+          Drag to move nodes, scroll to zoom.
+        </div>
+      </div>
+
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="zoomIn" title="Zoom In">+</button>
+        <button class="zoom-btn" id="zoomOut" title="Zoom Out">−</button>
+        <button class="zoom-btn" id="resetZoom" title="Reset View">⟲</button>
+      </div>
+    </div>
+
+    <div class="side-panel" id="sidePanel">
+      <div class="panel-header">
+        <div class="panel-header-content">
+          <div class="panel-title-wrapper">
+            <div class="panel-color-indicator" id="panelColorIndicator"></div>
+            <div>
+              <div class="panel-title" id="panelTitle">Guide Name</div>
+              <div class="panel-type-label" id="panelTypeLabel">Artist guide</div>
+            </div>
+          </div>
+          <div class="panel-summary" id="panelSummary">Research guide · M+ Research Centre</div>
+        </div>
+        <button class="close-btn" id="closePanel">×</button>
+      </div>
+      <div class="panel-content">
+        <div class="panel-note" id="panelNote"></div>
+        <div id="panelSections"></div>
+      </div>
+      <div class="panel-footer">
+        <a class="detail-btn" id="openGuideBtn" href="https://mplus.libguides.com/" target="_blank" rel="noopener">Open on LibGuides ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    Source: M+ Research Centre Research Guides, <a href="https://mplus.libguides.com/" target="_blank" rel="noopener">mplus.libguides.com</a> ·
+    D3.js presentation adapted from the <a href="https://github.com/RCtesting/mplus_collection_explorer" target="_blank" rel="noopener">M+ Collection Explorer</a>.
+    Guide content lives on LibGuides — this site only lists guide names, types and section headings, and links out to each guide. No images, thumbnails or embedded content.
+  </footer>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="./graph.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
