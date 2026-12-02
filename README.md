@@ -21,6 +21,54 @@ Live site (intended): https://rctesting.github.io/mplus_research_guide/
   headings it follows, and a prominent "Open on LibGuides ↗" link to the
   real guide page.
 
+## Circle Packing view (p5.js)
+
+A second visualisation of the same 98 guides lives at
+[`circle-packing.html`](circle-packing.html) (live:
+https://rctesting.github.io/mplus_research_guide/circle-packing.html).
+It draws three group circles — Artist (49, gold), Concept (48, teal),
+General (1, coral) — with one circle per guide packed inside its group.
+A guide circle's size reflects only how many section headings that
+guide has (most have 7, the general guide has 5). Hover a circle for
+its name, click it for its sections and the "Open on LibGuides ↗" link;
+search and All / Artist / Concept / General filters work the same as
+on the network-graph page, and the two pages link to each other.
+
+The sketch (`circle-packing.js`) is original code written for this site
+with p5.js v1.11.3 (CDN), loading the same `data/research-guides.json`
+with `loadJSON()`. It is link-only and CC0-compatible, like the rest of
+the site: no images, thumbnails or embedded content, and no code copied
+from any OpenProcessing sketch.
+
+## 3D Orbit view (three.js)
+
+A third visualisation of the same 98 guides lives at
+[`orbit.html`](orbit.html) (live:
+https://rctesting.github.io/mplus_research_guide/orbit.html), linked
+from the network-graph page by the "3D Orbit" button. It draws the
+guides as glowing spheres on three tilted orbit rings — Artist (49,
+gold), Concept (48, teal), General (1, coral) — around a glowing
+purple "M+ Research Centre" hub. There is no central figure and no
+image: the hub is a sphere with a text label. Spheres pass in front
+of and behind the hub as they orbit, the front-to-back effect of the
+girl01 OpenProcessing sketch by reona396, re-implemented here in
+original code (that sketch's code and image were not copied, and its
+licence is CC BY-NC-SA, not CC0).
+
+Drag to rotate, scroll or pinch to zoom. Hover a sphere for its name;
+click a sphere — or pick a name from the A–Z directory — to see its
+sections and the "Open on LibGuides ↗" link. Search and All / Artist /
+Concept / General filters work the same as on the other pages (other
+spheres dim). A Play ▶ / Stop ■ bar sits at the bottom centre of the
+stage: Play resumes the orbit animation, Stop freezes it immediately,
+with an Orbiting / Stopped status label.
+
+The sketch (`orbit.js`) is original code written for this site with
+three.js r149 (CDN, cdnjs — the last three.js release with a plain
+global `<script>` build; r150+ deprecated it), loading the same
+`data/research-guides.json` with `fetch()`. It is link-only and
+CC0-compatible, like the rest of the site.
+
 ## Section headings
 
 Each guide follows the standard LibGuides structure, confirmed against

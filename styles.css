@@ -571,6 +571,60 @@ footer.app-footer a {
   pointer-events: auto;
 }
 
+/* Circle Packing view (p5.js) */
+.view-switch {
+  padding: 8px 14px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--gold);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.view-switch:hover {
+  border-color: var(--gold);
+  background: var(--bg-card);
+}
+
+#packing-container {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-dark);
+}
+
+#packing-canvas {
+  display: block;
+}
+
+.packing-tooltip {
+  position: absolute;
+  z-index: 20;
+  max-width: 220px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.packing-tooltip-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.packing-tooltip-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .app-header {
@@ -636,4 +690,187 @@ footer.app-footer a {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* 3D Orbit view (three.js) */
+#orbit-container {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-dark);
+}
+
+#orbit-canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+#orbit-canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+#orbit-canvas:active {
+  cursor: grabbing;
+}
+
+.orbit-tooltip {
+  position: absolute;
+  z-index: 20;
+  max-width: 240px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.orbit-tooltip-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.orbit-tooltip-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Play / Stop transport bar, bottom centre of the stage */
+.transport-bar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(26, 31, 46, 0.95);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 8px 12px;
+  z-index: 15;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.transport-btn {
+  padding: 8px 16px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.transport-btn:hover {
+  border-color: var(--gold);
+  color: var(--text-primary);
+}
+
+.transport-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--bg-dark);
+}
+
+#stopBtn.active {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--bg-dark);
+}
+
+.transport-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 0 8px 0 4px;
+  white-space: nowrap;
+}
+
+/* A–Z directory */
+.orbit-dir-toggle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 15;
+  padding: 8px 14px;
+  background: rgba(26, 31, 46, 0.95);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--gold);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.orbit-dir-toggle:hover {
+  border-color: var(--gold);
+}
+
+.orbit-directory {
+  position: absolute;
+  top: 68px;
+  right: 24px;
+  z-index: 15;
+  width: 280px;
+  max-height: calc(100% - 160px);
+  background: rgba(26, 31, 46, 0.97);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.orbit-directory h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+
+.orbit-dir-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.orbit-dir-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.orbit-dir-item:last-child {
+  border-bottom: none;
+}
+
+.orbit-dir-item:hover {
+  background: rgba(230, 168, 23, 0.1);
+}
+
+@media (max-width: 768px) {
+  .orbit-directory {
+    width: calc(100% - 48px);
+    max-height: 45%;
+  }
+
+  .transport-bar {
+    bottom: 12px;
+  }
 }

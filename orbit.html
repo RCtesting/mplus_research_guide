@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M+ Research Guide — 3D Orbit</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>M+ Research Guide</h1>
+      <div class="subtitle">3D Orbit — 98 research guides orbiting the M+ Research Centre</div>
+    </div>
+    <div class="controls">
+      <a class="view-switch" href="./index.html">← Back to network graph</a>
+      <a class="view-switch" href="./circle-packing.html">Circle Packing view →</a>
+      <a class="view-switch" href="./orbit.html" aria-current="page">3D Orbit</a>
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search guides..."
+          autocomplete="off"
+        >
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-type="all">All</button>
+        <button class="filter-btn" data-type="artist">Artist</button>
+        <button class="filter-btn" data-type="concept">Concept</button>
+        <button class="filter-btn" data-type="general">General</button>
+      </div>
+      <span class="stats" id="countLabel"></span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="loading" class="loading">
+      <div class="spinner">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div>Loading research guides...</div>
+    </div>
+
+    <div id="orbit-container" style="display: none;">
+      <div id="orbit-canvas-wrap"></div>
+      <div class="orbit-tooltip" id="orbitTooltip" style="display: none;"></div>
+
+      <div class="legend" id="legend">
+        <h3>Guide Types</h3>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #a78bfa;"></div>
+          <span>M+ Research Centre (hub)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #E6A817;"></div>
+          <span>Artist · 49 guides</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #4ecdc4;"></div>
+          <span>Concept · 48 guides</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #ff6b6b;"></div>
+          <span>General · 1 guide</span>
+        </div>
+        <div class="legend-note">
+          Each guide is a sphere on its type's orbit ring, passing in
+          front of and behind the hub as it orbits. Drag to rotate,
+          scroll or pinch to zoom, hover a sphere for its name, click
+          it to see its sections and open it on LibGuides.
+        </div>
+      </div>
+
+      <button class="orbit-dir-toggle" id="dirToggle" type="button">A–Z directory ▸</button>
+      <div class="orbit-directory" id="orbitDirectory" style="display: none;">
+        <h3>A–Z directory</h3>
+        <div class="orbit-dir-list" id="orbitDirList"></div>
+      </div>
+
+      <div class="transport-bar" id="transportBar">
+        <button class="transport-btn active" id="playBtn" type="button" title="Play — resume the orbit animation">▶ Play</button>
+        <button class="transport-btn" id="stopBtn" type="button" title="Stop — freeze the orbit animation">■ Stop</button>
+        <span class="transport-status" id="transportStatus">Orbiting</span>
+      </div>
+    </div>
+
+    <div class="side-panel" id="sidePanel">
+      <div class="panel-header">
+        <div class="panel-header-content">
+          <div class="panel-title-wrapper">
+            <div class="panel-color-indicator" id="panelColorIndicator"></div>
+            <div>
+              <div class="panel-title" id="panelTitle">Guide Name</div>
+              <div class="panel-type-label" id="panelTypeLabel">Artist guide</div>
+            </div>
+          </div>
+          <div class="panel-summary" id="panelSummary">Research guide · M+ Research Centre</div>
+        </div>
+        <button class="close-btn" id="closePanel">×</button>
+      </div>
+      <div class="panel-content">
+        <div class="panel-note" id="panelNote"></div>
+        <div id="panelSections"></div>
+      </div>
+      <div class="panel-footer">
+        <a class="detail-btn" id="openGuideBtn" href="https://mplus.libguides.com/" target="_blank" rel="noopener">Open on LibGuides ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    Source: M+ Research Centre Research Guides, <a href="https://mplus.libguides.com/" target="_blank" rel="noopener">mplus.libguides.com</a> ·
+    3D Orbit sketch is original code written for this site with three.js — link-only, no images, thumbnails or embedded content.
+    Guide content lives on LibGuides — this site only lists guide names, types and section headings, and links out to each guide.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+  <script src="./orbit.js"></script>
+</body>
+</html>

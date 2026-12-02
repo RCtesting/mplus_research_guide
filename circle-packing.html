@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M+ Research Guide — Circle Packing</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>M+ Research Guide</h1>
+      <div class="subtitle">Circle Packing — 98 research guides as nested circles, by artist or concept</div>
+    </div>
+    <div class="controls">
+      <a class="view-switch" href="./index.html">← Back to network graph</a>
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search guides..."
+          autocomplete="off"
+        >
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-type="all">All</button>
+        <button class="filter-btn" data-type="artist">Artist</button>
+        <button class="filter-btn" data-type="concept">Concept</button>
+        <button class="filter-btn" data-type="general">General</button>
+      </div>
+      <span class="stats" id="countLabel"></span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="loading" class="loading">
+      <div class="spinner">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div>Loading research guides...</div>
+    </div>
+
+    <div id="packing-container">
+      <div class="packing-tooltip" id="packingTooltip" style="display: none;"></div>
+
+      <div class="legend" id="legend">
+        <h3>Guide Types</h3>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #E6A817;"></div>
+          <span>Artist · 49 guides</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #4ecdc4;"></div>
+          <span>Concept · 48 guides</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #ff6b6b;"></div>
+          <span>General · 1 guide</span>
+        </div>
+        <div class="legend-note">
+          Circle size reflects how many section headings a guide has
+          (most have 7, the general guide has 5). Hover a circle to see
+          its name; click it to see its sections and open it on LibGuides.
+          Click a group circle for a list of its guides.
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panel" id="sidePanel">
+      <div class="panel-header">
+        <div class="panel-header-content">
+          <div class="panel-title-wrapper">
+            <div class="panel-color-indicator" id="panelColorIndicator"></div>
+            <div>
+              <div class="panel-title" id="panelTitle">Guide Name</div>
+              <div class="panel-type-label" id="panelTypeLabel">Artist guide</div>
+            </div>
+          </div>
+          <div class="panel-summary" id="panelSummary">Research guide · M+ Research Centre</div>
+        </div>
+        <button class="close-btn" id="closePanel">×</button>
+      </div>
+      <div class="panel-content">
+        <div class="panel-note" id="panelNote"></div>
+        <div id="panelSections"></div>
+      </div>
+      <div class="panel-footer">
+        <a class="detail-btn" id="openGuideBtn" href="https://mplus.libguides.com/" target="_blank" rel="noopener">Open on LibGuides ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    Source: M+ Research Centre Research Guides, <a href="https://mplus.libguides.com/" target="_blank" rel="noopener">mplus.libguides.com</a> ·
+    Circle Packing sketch is original code written for this site with p5.js — link-only, no images, thumbnails or embedded content.
+    Guide content lives on LibGuides — this site only lists guide names, types and section headings, and links out to each guide.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  <script src="./circle-packing.js"></script>
+</body>
+</html>
